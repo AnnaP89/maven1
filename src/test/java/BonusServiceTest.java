@@ -36,4 +36,26 @@ public class BonusServiceTest {
         // производим проверку (сравниваем ожидаемый и фактический):
         Assertions.assertEquals(expected2, actual2);
     }
+
+    @Test
+    public void calcBonusForRegisteredUserLimit() {
+        BonusService service = new BonusService();
+        int bonus = service.calcBonus(10_000, true);
+        Assertions.assertEquals(300, bonus, "Бонус для зарегистрированногопользователя(10_000)");
+    }
+
+    @Test
+    public void calcBonusForRegisteredUserOverLimit() {
+        BonusService service = new BonusService();
+        int bonus = service.calcBonus(20_000, true);
+        Assertions.assertEquals(500, bonus, "Бонус ограничен 500 для зарегистрированного пользователя (20_000)");
+    }
+
+    @Test
+    public void calcBonusForUnderRegisteredUserUnderLimit() {
+        BonusService service = new BonusService();
+        int bonus = service.calcBonus(50_000, false);
+        Assertions.assertEquals(500, bonus, "Бонус ограничен 500 для незарегистрированного пользователя (50_000)");
+    }
 }
+
